@@ -49,12 +49,32 @@ aside{grid-area:side;display:flex;flex-direction:column;justify-content:space-be
 .mask i{position:absolute;left:14px;right:14px;top:10px;font-style:normal;color:#000;pointer-events:none;overflow:hidden;white-space:nowrap}
 input,textarea,select{color:#000}input::placeholder{color:#888}
 input:focus,textarea:focus,select:focus,#space:focus{outline:0;border-color:#000}
+/* compact */
+body{font-size:14px;padding:24px 16px}
+input,select,textarea,button{border-radius:5px;padding:4px 10px}
+button{border-width:3px;padding:2px 10px}
+h1{font:16px/1.8 Mulmaru,Galmuri9,monospace;text-align:center;margin:0 0 8px;border-bottom:3px solid #d4d4d4}
+.bar{gap:6px;margin:6px 0}#sort{flex:none}
+#cat{gap:4px}#cat .txt{border-width:3px;padding:2px 8px}
+#idx{margin:4px 0;font-size:11px}#idx button{min-width:0;padding:0 3px;border:0}
+.row{padding:4px 8px;gap:8px;border-bottom-width:1px}.row .s{width:72px;font-size:11px}
+h3{font-size:14px;margin:10px 0 4px}#space{border-radius:8px}
+footer{font-size:12px;margin-top:8px}
+.box{padding:14px}
+.box::before{inset:-8px;filter:blur(10px);border-radius:18px}.box::after{inset:-3px;filter:blur(4px);border-radius:12px}
+.locked #gate{min-height:calc(100vh - 48px)}
+#gf{width:min(100%,260px);padding:24px 22px}#gf .lock{font-size:22px}#gf p{margin:2px 0 14px}#gf input,#gf button{margin-bottom:8px}
+.mask i{left:12px;right:12px;top:5px}
+@media(min-width:760px){
+.box{max-width:720px;padding:16px}
+.grid{grid-template-columns:130px minmax(0,1fr);column-gap:12px}
+aside{padding-right:12px;gap:10px}#space{height:150px}}
 </style></head><body class="locked"><div id="gate"><form id="gf"><div class="lock">♡</div><p>⋆ ˚｡ memo space ｡˚ ⋆</p><span class="mask"><input id="em" type="email" placeholder="id" aria-label="id (email)" autocomplete="username" required><i aria-hidden="true"></i></span><input id="pw" type="password" placeholder="pw" aria-label="password" autocomplete="current-password" required><button>next move?</button><small id="ge" role="alert"></small></form></div>
 <div class="box">
-<div class="grid"><div class="top"><div class="bar"><input id="q" placeholder="Search titles…"><button id="add">＋ Add</button></div>
+<div class="grid"><div class="top"><h1>⋆ memo space ⋆</h1><div class="bar"><input id="q" placeholder="Search titles…"><select id="sort"><option value="abc">A–Z</option><option value="new">Newest first</option><option value="old">Oldest first</option></select><button id="add">＋ Add</button></div>
 </div><aside><div id="cat"></div><div class="memo"><h3>▽ memo space</h3><textarea id="space"></textarea></div></aside>
 <main>
-<div class="bar"><select id="sort" style="width:100%"><option value="abc">A–Z</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+
 <div id="idx"></div>
 <div class="info"><button class="txt" id="rnd">random</button><span id="cnt"></span></div>
 <div id="list"></div>
